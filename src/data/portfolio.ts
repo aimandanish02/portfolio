@@ -10,7 +10,7 @@ export const profile = {
   name: "Aiman Danish",
   role: "Software Engineer",
   tagline:
-    "Full-stack engineer building scalable web and mobile platforms with React, Next.js, React Native, Go, and Laravel — from API design to production deployment.",
+    "Full-stack engineer building scalable web and mobile platforms end to end — from API design to production deployment.",
   location: "Malaysia",
   /** Shown under "Based in" so recruiters anywhere in Malaysia know you're available. */
   openTo: "Open to roles across Malaysia & remote",
