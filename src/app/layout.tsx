@@ -72,7 +72,7 @@ const personJsonLd = {
   jobTitle: profile.role,
   email: `mailto:${profile.email}`,
   url: siteUrl,
-  address: { "@type": "PostalAddress", addressLocality: "Seremban", addressRegion: "Negeri Sembilan", addressCountry: "MY" },
+  address: { "@type": "PostalAddress", addressCountry: "MY" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Universiti Teknologi MARA" },
   worksFor: { "@type": "Organization", name: "Revenue Monster" },
   sameAs: [profile.linkedin, profile.github],

@@ -203,7 +203,7 @@ export const commands: Record<string, Command> = {
           <Dim>-----------------</Dim>
           {[
             ["Role", profile.role],
-            ["Location", `${profile.location}, MY`],
+            ["Location", profile.location],
             ["Experience", `${experience.length} roles since 2022`],
             ["Projects", `${projects.length} built`],
             ["Stack", `${techStack.length} technologies`],

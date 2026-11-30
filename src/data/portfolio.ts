@@ -11,8 +11,9 @@ export const profile = {
   role: "Software Engineer",
   tagline:
     "Full-stack engineer building scalable web platforms with React, Next.js, and Laravel — from API design to production deployment.",
-  location: "Seremban, Negeri Sembilan",
-  country: "Malaysia",
+  location: "Malaysia",
+  /** Shown under "Based in" so recruiters anywhere in Malaysia know you're available. */
+  openTo: "Open to roles across Malaysia & remote",
   email: "aimandanish955@gmail.com",
   phone: "+60 16-221 9666",
   phoneHref: "tel:+60162219666",
@@ -21,8 +22,8 @@ export const profile = {
   github: "https://github.com/aimandanish02",
   githubHandle: "aimandanish02",
   available: true,
-  /** Where the globe marker sits. Never shown as text. */
-  coordinates: { lat: 2.7258, lng: 101.9424 },
+  /** Where the globe marker sits (general Malaysia / Klang Valley). Never shown as text. */
+  coordinates: { lat: 3.139, lng: 101.6869 },
 } as const;
 
 /** Phrases cycled in the hero tagline: "I build ___". */
