@@ -168,7 +168,7 @@ export default function Home() {
                 className="mt-1 text-2xl font-semibold tracking-tight sm:text-4xl"
                 wordClassName="bg-gradient-to-r from-sky-300 via-cyan-200 to-purple-300 bg-clip-text text-transparent"
               />
-              <span className="mt-1 block">with React, Next.js, Go &amp; Laravel — from API design to production.</span>
+              <span className="mt-1 block">end to end — from API design to production.</span>
             </p>
 
             <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/60">
