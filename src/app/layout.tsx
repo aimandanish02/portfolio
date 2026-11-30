@@ -28,7 +28,7 @@ const instrumentSerif = Instrument_Serif({
 // Set NEXT_PUBLIC_SITE_URL in the deploy environment so OG/canonical URLs are absolute.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const title = `${profile.name} | ${profile.role}`;
-const description = `Portfolio of ${profile.name}, a software engineer in Malaysia specializing in React, Next.js, Laravel, and full-stack web development.`;
+const description = `Portfolio of ${profile.name}, a software engineer in Malaysia specializing in React, Next.js, React Native, Go, Laravel, and full-stack web and mobile development.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -41,8 +41,12 @@ export const metadata: Metadata = {
     "Aiman Danish",
     "Software Engineer",
     "Full-Stack Developer",
+    "Mobile App Developer",
     "React",
     "Next.js",
+    "React Native",
+    "Expo",
+    "Go",
     "Laravel",
     "Malaysia",
     "Portfolio",
