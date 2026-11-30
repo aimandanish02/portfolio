@@ -60,7 +60,7 @@ const projectFiles = Object.fromEntries(
 ${p.description}
 
 stack: ${p.stack.join(", ")}`,
-      "Oct 14 2025"
+      "Nov 20 2026"
     ),
   ])
 );
@@ -75,7 +75,7 @@ ${job.period} · ${job.location}
 ${job.bullets.map((b) => `- ${b}`).join("\n")}
 
 stack: ${job.stack.join(", ")}`,
-      job.current ? "Nov  1 2025" : "Dec 31 2025"
+      job.current ? "Nov 24 2026" : "Dec 31 2025"
     ),
   ])
 );
@@ -93,16 +93,16 @@ alias ship="git push && echo 'shipped 🚀'"
 
 export const filesystem: DirNode = dir(
   {
-    "README.md": file(readme, "Nov  3 2025"),
-    "about.md": file(about, "Nov  3 2025"),
-    "contact.txt": file(contact, "Nov  3 2025"),
-    "skills.json": file(skills, "Oct 28 2025"),
-    projects: dir(projectFiles, "Oct 14 2025"),
-    experience: dir(experienceFiles, "Nov  1 2025"),
+    "README.md": file(readme, "Nov 28 2026"),
+    "about.md": file(about, "Nov 28 2026"),
+    "contact.txt": file(contact, "Nov 28 2026"),
+    "skills.json": file(skills, "Nov 26 2026"),
+    projects: dir(projectFiles, "Nov 20 2026"),
+    experience: dir(experienceFiles, "Nov 24 2026"),
     ".secret": file(secret, "Jan  1 2025", "-rw-------"),
     ".zshrc": file(zshrc, "Mar  3 2025"),
   },
-  "Nov  3 2025"
+  "Nov 28 2026"
 );
 
 /** Resolve a user-typed path against the current directory. Home (`~`) is the root. */

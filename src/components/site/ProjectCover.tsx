@@ -1,9 +1,27 @@
 import type { CSSProperties } from "react";
-import { Boxes, CloudSun, Globe, LayoutDashboard, Leaf, ShieldCheck, ShoppingBag, Sprout, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import {
+  Bell,
+  Boxes,
+  CloudSun,
+  Gift,
+  Globe,
+  LayoutDashboard,
+  Leaf,
+  ShieldCheck,
+  ShoppingBag,
+  Smartphone,
+  Sprout,
+  Star,
+  Ticket,
+  TrendingUp,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import type { Project, ProjectIcon } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<ProjectIcon, LucideIcon> = {
+  smartphone: Smartphone,
   sprout: Sprout,
   users: Users,
   layout: LayoutDashboard,
@@ -48,7 +66,11 @@ export default function ProjectCover({ project, index, className }: ProjectCover
       />
       <div className="bg-grid fade-radial absolute inset-0 opacity-70" />
 
-      {project.featured ? <DashboardMock accent={a} /> : (
+      {project.mock === "phone" ? (
+        <PhoneMock accent={a} accent2={b} />
+      ) : project.mock === "dashboard" ? (
+        <DashboardMock accent={a} />
+      ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="absolute size-28 rounded-full opacity-40 blur-2xl transition-opacity duration-500 group-hover:opacity-70" style={{ background: a }} />
           <span className="relative flex size-16 items-center justify-center rounded-2xl border border-white/15 bg-black/40 shadow-2xl backdrop-blur-md transition duration-500 group-hover:-translate-y-1 group-hover:scale-110">
@@ -65,7 +87,92 @@ export default function ProjectCover({ project, index, className }: ProjectCover
   );
 }
 
-/** Tiny skeleton dashboard for the featured project (no real data — decorative only). */
+// Barcode stripe widths (px) for the member card.
+const BARCODE = [1, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 1, 2, 1, 3, 1, 2, 1, 1, 2];
+
+/** Skeleton loyalty app on a phone, for mobile projects (no real data — decorative only). */
+function PhoneMock({ accent, accent2 }: { accent: string; accent2: string }) {
+  const rewards = [Gift, Ticket, Star];
+  const chip =
+    "absolute z-10 hidden w-40 items-center gap-2.5 rounded-xl border border-white/10 bg-[#0a0b14]/85 p-3 shadow-2xl backdrop-blur-md transition-transform duration-500 sm:flex";
+
+  return (
+    <div className="absolute inset-0 flex items-end justify-center">
+      <div className={cn(chip, "left-[7%] top-[30%] group-hover:-translate-y-2")}>
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.06]">
+          <Bell className="size-3.5" style={{ color: accent }} />
+        </span>
+        <span className="flex-1 space-y-1.5">
+          <span className="block h-1.5 w-4/5 rounded-full bg-white/25" />
+          <span className="block h-1.5 w-1/2 rounded-full bg-white/10" />
+        </span>
+      </div>
+      <div className={cn(chip, "right-[7%] top-[56%] group-hover:translate-y-2")}>
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.06]">
+          <Gift className="size-3.5" style={{ color: accent2 }} />
+        </span>
+        <span className="flex-1 space-y-1.5">
+          <span className="block h-1.5 w-3/4 rounded-full bg-white/25" />
+          <span className="block h-1.5 w-2/5 rounded-full bg-white/10" />
+        </span>
+      </div>
+
+      <div className="relative h-[86%] w-44 overflow-hidden rounded-t-[1.75rem] border border-b-0 border-white/15 bg-[#0a0b14]/90 px-3 pt-2.5 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1.5 sm:w-52">
+        <div className="mx-auto h-1.5 w-12 rounded-full bg-white/15" />
+        <div className="mt-3 flex items-center gap-2">
+          <span className="size-6 rounded-full" style={{ background: `linear-gradient(135deg, ${accent}, ${accent2})` }} />
+          <span className="space-y-1">
+            <span className="block h-1.5 w-16 rounded-full bg-white/25" />
+            <span className="block h-1.5 w-10 rounded-full bg-white/10" />
+          </span>
+        </div>
+
+        <div
+          className="mt-3 rounded-xl p-3"
+          style={{
+            background: `linear-gradient(135deg, color-mix(in oklab, ${accent} 70%, black), color-mix(in oklab, ${accent2} 45%, black))`,
+          }}
+        >
+          <div className="flex items-center justify-between">
+            <span className="h-1.5 w-12 rounded-full bg-white/50" />
+            <Star className="size-3 text-white/70" />
+          </div>
+          <div className="mt-3 h-3 w-20 rounded-full bg-white/80" />
+          <div className="mt-3 flex h-5 items-stretch gap-[2px]">
+            {BARCODE.map((w, i) => (
+              <span key={i} className="rounded-[1px] bg-white/60" style={{ width: w }} />
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full w-2/3 rounded-full" style={{ background: accent }} />
+        </div>
+
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {rewards.map((RewardIcon, i) => (
+            <div key={i} className="flex flex-col items-center gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.03] py-2">
+              <RewardIcon className="size-3.5" style={{ color: accent }} />
+              <span className="h-1 w-6 rounded-full bg-white/15" />
+            </div>
+          ))}
+        </div>
+
+        {[0, 1].map((i) => (
+          <div key={i} className="mt-2 flex items-center gap-2 rounded-lg bg-white/[0.03] p-2">
+            <span className="size-5 shrink-0 rounded-md bg-white/10" />
+            <span className="flex-1 space-y-1">
+              <span className="block h-1.5 w-3/4 rounded-full bg-white/20" />
+              <span className="block h-1 w-1/2 rounded-full bg-white/10" />
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Tiny skeleton dashboard for the FagroX platform (no real data — decorative only). */
 function DashboardMock({ accent }: { accent: string }) {
   const bars = [38, 56, 44, 72, 60, 84, 66, 92, 74, 88];
   const tiles = [

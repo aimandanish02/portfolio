@@ -27,6 +27,7 @@ import TiltCard from "@/components/fx/TiltCard";
 import TimelineRail, { TimelineDot } from "@/components/fx/TimelineRail";
 import { cn } from "@/lib/utils";
 import {
+  aboutCopy,
   capabilities,
   education,
   experience,
@@ -167,7 +168,7 @@ export default function Home() {
                 className="mt-1 text-2xl font-semibold tracking-tight sm:text-4xl"
                 wordClassName="bg-gradient-to-r from-sky-300 via-cyan-200 to-purple-300 bg-clip-text text-transparent"
               />
-              <span className="mt-1 block">with React, Next.js &amp; Laravel — from API design to production.</span>
+              <span className="mt-1 block">with React, Next.js, Go &amp; Laravel — from API design to production.</span>
             </p>
 
             <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/60">
@@ -256,12 +257,9 @@ export default function Home() {
                     baseRotation={1.5}
                     blurStrength={5}
                   >
-                    I&apos;m a Malaysia-based software engineer, currently building API tooling at Revenue Monster after leading full-stack delivery at iPen Sdn. Bhd.
+                    {aboutCopy.statement}
                   </ScrollReveal>
-                  <p className="mt-6 text-[0.9375rem] leading-relaxed text-white/65">
-                    Over the past few years I&apos;ve shipped production React.js, Next.js, and Laravel applications, deployed and
-                    hardened infrastructure on DigitalOcean with Laravel Forge, and mentored junior developers through code review.
-                  </p>
+                  <p className="mt-6 text-[0.9375rem] leading-relaxed text-white/65">{aboutCopy.body}</p>
                   <ul className="mt-auto flex flex-wrap gap-2 pt-8" aria-label="Focus areas">
                     {focusAreas.map((area) => (
                       <li key={area}>
@@ -319,12 +317,18 @@ export default function Home() {
                     <GraduationCap className="size-3.5 text-sky-400" aria-hidden />
                     Education
                   </p>
-                  <h3 className="mt-4 text-lg font-semibold leading-snug text-white">{education.degree}</h3>
-                  <p className="mt-1 text-sm text-white/65">{education.school}</p>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                    <Tag className="border-sky-400/25 bg-sky-400/10 text-sky-200">CGPA {education.cgpa}</Tag>
-                    <Tag className="border-amber-400/25 bg-amber-400/10 text-amber-200">{education.honors}</Tag>
-                  </div>
+                  <ol className="mt-4 flex flex-1 flex-col gap-4">
+                    {education.map((e, i) => (
+                      <li key={e.degree} className={cn(i > 0 && "border-t border-white/10 pt-4")}>
+                        <h3 className="text-base font-semibold leading-snug text-white">{e.degree}</h3>
+                        <p className="mt-1 text-sm text-white/65">{e.school}</p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <Tag className="border-sky-400/25 bg-sky-400/10 text-sky-200">CGPA {e.cgpa}</Tag>
+                          <Tag className="border-amber-400/25 bg-amber-400/10 text-amber-200">{e.honors}</Tag>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </SpotlightCard>
             </AnimatedContent>
@@ -350,7 +354,7 @@ export default function Home() {
         </section>
 
         {/* ─────────────────────────── Skills ─────────────────────────── */}
-        <section id="skills" aria-labelledby="skills-title" className="section-y divider-top relative overflow-hidden">
+        <section id="skills" aria-labelledby="skills-title" className="section-y divider-top relative overflow-clip">
           <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 animate-aurora rounded-full bg-cyan-500/10 blur-[120px]" />
           <div className="bg-dots fade-radial pointer-events-none absolute inset-0 opacity-50" />
 
@@ -365,7 +369,7 @@ export default function Home() {
               aside={`${techStack.length} technologies · ${skillGroups.length} layers`}
             />
 
-            <div className="mt-12 grid items-center gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16">
+            <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:items-start lg:gap-16">
               <ul className="grid gap-4 sm:grid-cols-2 sm:gap-6">
                 {skillGroups.map((group, i) => (
                   <AnimatedContent as="li" key={group.label} distance={40} duration={0.6} delay={i * 0.08} threshold={0.15}>
@@ -403,7 +407,13 @@ export default function Home() {
                 ))}
               </ul>
 
-              <AnimatedContent distance={40} duration={0.9} scale={0.9} threshold={0.1}>
+              <AnimatedContent
+                distance={40}
+                duration={0.9}
+                scale={0.9}
+                threshold={0.1}
+                className="lg:sticky lg:top-[max(6rem,calc(50vh-13.5rem))]"
+              >
                 <TechOrbit />
               </AnimatedContent>
             </div>
@@ -529,23 +539,31 @@ export default function Home() {
                   delay={(i % 3) * 0.08}
                   scale={0.97}
                   threshold={0.12}
-                  className={p.featured ? "lg:col-span-2" : undefined}
+                  className={p.size === "featured" ? "sm:col-span-2 lg:col-span-3" : p.size === "wide" ? "lg:col-span-2" : undefined}
                 >
                   <TiltCard>
                     <SpotlightCard
                       className={cn(
                         "group flex h-full flex-col !rounded-2xl !border-white/10 !bg-white/[0.03] !p-0 transition-colors duration-300 hover:!border-amber-400/40",
-                        p.featured && "border-beam lg:flex-row"
+                        p.size && "lg:flex-row",
+                        p.size === "featured" && "border-beam"
                       )}
                       spotlightColor="rgba(250, 204, 21, 0.14)"
                     >
                       <ProjectCover
                         project={p}
                         index={i}
-                        className={p.featured ? "h-64 shrink-0 border-b border-white/10 sm:h-72 lg:h-auto lg:w-[56%] lg:border-b-0 lg:border-r" : "h-40 shrink-0 border-b border-white/10"}
+                        className={
+                          p.size
+                            ? cn(
+                                "h-64 shrink-0 border-b border-white/10 sm:h-72 lg:h-auto lg:border-b-0 lg:border-r",
+                                p.size === "featured" ? "lg:min-h-80 lg:w-1/2" : "lg:w-[56%]"
+                              )
+                            : "h-40 shrink-0 border-b border-white/10"
+                        }
                       />
                       <div className="flex flex-1 flex-col p-6">
-                        {p.featured ? (
+                        {p.size === "featured" ? (
                           <p className="label-meta mb-3 flex items-center gap-2 !text-amber-300">
                             <Sparkles className="size-3.5" aria-hidden />
                             Featured project
@@ -554,12 +572,12 @@ export default function Home() {
                         <h3
                           className={cn(
                             "font-semibold text-white transition-colors duration-300 group-hover:text-amber-200",
-                            p.featured ? "text-2xl" : "text-base"
+                            p.size ? "text-2xl" : "text-base"
                           )}
                         >
                           {p.title}
                         </h3>
-                        <p className={cn("mt-3 leading-relaxed text-white/65", p.featured ? "text-[0.9375rem]" : "text-sm")}>
+                        <p className={cn("mt-3 leading-relaxed text-white/65", p.size ? "text-[0.9375rem]" : "text-sm")}>
                           {p.description}
                         </p>
                         <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
