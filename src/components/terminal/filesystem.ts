@@ -36,7 +36,7 @@ Try:
   help              show every command`;
 
 const about = `# ${profile.name}
-${profile.role} — ${profile.location}, ${profile.country}
+${profile.role} — ${profile.location}
 
 ${profile.tagline}
 
@@ -46,7 +46,8 @@ const contact = `email     ${profile.email}
 phone     ${profile.phone}
 linkedin  ${profile.linkedin}
 github    ${profile.github}
-location  ${profile.location}, ${profile.country}`;
+location  ${profile.location}
+status    ${profile.openTo}`;
 
 const skills = JSON.stringify(Object.fromEntries(skillGroups.map((g) => [g.label.toLowerCase(), g.items.map((i) => i.name)])), null, 2);
 

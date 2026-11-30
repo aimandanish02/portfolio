@@ -44,7 +44,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "rgba(255,255,255,0.6)" }}>
           <span>React · Next.js · Laravel · Node.js · AWS</span>
-          <span>{profile.location}, MY</span>
+          <span>{profile.location}</span>
         </div>
       </div>
     ),

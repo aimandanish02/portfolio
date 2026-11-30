@@ -256,7 +256,7 @@ export default function Home() {
                     baseRotation={1.5}
                     blurStrength={5}
                   >
-                    I&apos;m a software engineer based in Seremban, currently building API tooling at Revenue Monster after leading full-stack delivery at iPen Sdn. Bhd.
+                    I&apos;m a Malaysia-based software engineer, currently building API tooling at Revenue Monster after leading full-stack delivery at iPen Sdn. Bhd.
                   </ScrollReveal>
                   <p className="mt-6 text-[0.9375rem] leading-relaxed text-white/65">
                     Over the past few years I&apos;ve shipped production React.js, Next.js, and Laravel applications, deployed and
@@ -282,8 +282,9 @@ export default function Home() {
                     Based in
                   </p>
                   <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">
-                    {profile.location.split(",")[0]}, <span className="font-serif font-normal italic text-purple-300">{profile.country}</span>
+                    <span className="font-serif font-normal italic text-purple-300">{profile.location}</span>
                   </h3>
+                  <p className="mt-2 text-sm text-white/65">{profile.openTo}</p>
                 </div>
                 <div className="absolute -bottom-24 -right-20 size-[19rem] sm:-bottom-32 sm:-right-14 sm:size-[24rem]">
                   <Globe lat={profile.coordinates.lat} lng={profile.coordinates.lng} />

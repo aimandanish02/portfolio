@@ -105,7 +105,7 @@ export default function Globe({ lat, lng, className }: GlobeProps) {
   return (
     <canvas
       ref={canvasRef}
-      aria-label="Globe with a marker on Seremban, Malaysia"
+      aria-label="Globe with a marker on Malaysia"
       role="img"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
